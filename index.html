@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Grand Sapin People | AXIAN PEOPLE COMMUNITY</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts : Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-night: #131A40;
+      --bg-deep: #0b1028;
+      --ruby: #d4244c;
+      --gold: #f5c85b;
+      --pine-light: #1e5b4c;
+      --pine-dark: #0f362d;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 50% 18%, #1e2a63 0%, var(--bg-night) 48%, var(--bg-deep) 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-serif-title {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Flocons de neige doux */
+    .snowflake {
+      position: fixed;
+      top: -12px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 14px;
+      pointer-events: none;
+      z-index: 5;
+      animation-name: snowfall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes snowfall {
+      0% {
+        transform: translateY(-10px) translateX(0px) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.9;
+      }
+      90% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(105vh) translateX(28px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Animation de scintillement de l'étoile */
+    @keyframes starGlow {
+      0%, 100% {
+        transform: translateX(-50%) scale(1);
+        filter: drop-shadow(0 0 12px rgba(245, 200, 91, 0.9)) drop-shadow(0 0 24px rgba(245, 200, 91, 0.55));
+      }
+      50% {
+        transform: translateX(-50%) scale(1.08);
+        filter: drop-shadow(0 0 20px rgba(245, 200, 91, 1)) drop-shadow(0 0 38px rgba(255, 224, 130, 0.75));
+      }
+    }
+
+    .star-top {
+      animation: starGlow 2.8s ease-in-out infinite;
+    }
+
+    /* Guirlandes lumineuses scintillantes */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    .twinkle-dot {
+      animation: twinkle var(--dur, 2.2s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Ampoules électriques multicolores scintillantes */
+    @keyframes bulbGlow {
+      0%, 100% {
+        opacity: 0.78;
+        filter: drop-shadow(0 0 2px currentColor);
+      }
+      50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 8px currentColor) drop-shadow(0 0 14px currentColor);
+      }
+    }
+
+    .string-bulb {
+      animation: bulbGlow var(--dur, 2.4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Boule de Noël (photo collaborateur) */
+    .bauble-wrapper {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s;
+      cursor: pointer;
+      z-index: 20;
+    }
+
+    .bauble-wrapper:hover {
+      transform: translate(-50%, -50%) scale(1.18);
+      z-index: 40;
+    }
+
+    .bauble-cap {
+      width: 12px;
+      height: 6px;
+      background: linear-gradient(90deg, #b88a28, #f5c85b, #b88a28);
+      border-radius: 3px 3px 1px 1px;
+      margin: 0 auto -2px auto;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    .bauble-cap::before {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 6px;
+      border: 1.5px solid #f5c85b;
+      border-radius: 999px;
+    }
+
+    .bauble-photo {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 3px solid var(--ring-color, #f5c85b);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 14px var(--glow-color, rgba(245, 200, 91, 0.45));
+      background-color: #1c254d;
+    }
+
+    @media (min-width: 640px) {
+      .bauble-photo {
+        width: 62px;
+        height: 62px;
+      }
+    }
+
+    /* Emplacement vide scintillant */
+    .bauble-empty {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      border: 2px dashed rgba(245, 200, 91, 0.65);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 9px;
+      line-height: 1.1;
+      color: rgba(255, 255, 255, 0.85);
+      animation: pulseEmpty 2.6s ease-in-out infinite;
+    }
+
+    @media (min-width: 640px) {
+      .bauble-empty {
+        width: 58px;
+        height: 58px;
+        font-size: 10px;
+      }
+    }
+
+    @keyframes pulseEmpty {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 200, 91, 0.15); border-color: rgba(245, 200, 91, 0.5); }
+      50% { box-shadow: 0 0 14px 3px rgba(245, 200, 91, 0.35); border-color: rgba(245, 200, 91, 0.95); }
+    }
+
+    /* Étiquette prénom au survol */
+    .bauble-label {
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 4px);
+      transform: translateX(-50%);
+      background: rgba(11, 16, 40, 0.92);
+      border: 1px solid rgba(245, 200, 91, 0.45);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .bauble-wrapper:hover .bauble-label {
+      opacity: 1;
+      transform: translateX(-50%) translateY(2px);
+    }
+
+    /* Scrollbar douce */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0e1433; }
+    ::-webkit-scrollbar-thumb { background: #33417a; border-radius: 999px; }
+  </style>
+</head>
+<body class="relative flex flex-col justify-between">
+
+  <!-- Conteneur pour la neige -->
+  <div id="snow-container" aria-hidden="true"></div>
+
+  <!-- En-tête -->
+  <header class="relative z-10 w-full px-4 pt-6 pb-3 text-center">
+    <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1 text-xs font-medium tracking-wider uppercase text-amber-300 backdrop-blur-sm mb-3">
+      <span>AXIAN PEOPLE COMMUNITY</span>
+    </div>
+
+    <h1 class="font-serif-title text-3xl sm:text-5xl font-bold tracking-tight text-white drop-shadow-md">
+      Le Grand Sapin <span class="text-[#f5c85b]">People</span>
+    </h1>
+    <p class="mt-2 text-sm sm:text-base text-slate-200 max-w-xl mx-auto leading-relaxed">
+      Hang your picture to light up our team tree
+    </p>
+
+    <!-- Bouton principal d'action -->
+    <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
+      <button
+        id="btn-open-add"
+        type="button"
+        class="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#d4244c] to-[#b01b3d] px-7 py-3.5 text-sm sm:text-base font-semibold text-white shadow-[0_10px_28px_rgba(212,36,76,0.45)] border border-rose-300/30 transition hover:scale-105 hover:brightness-110 active:scale-95 cursor-pointer"
+      >
+        <span class="text-lg">🎄</span>
+        <span>Ajouter ma boule</span>
+      </button>
+
+      <div id="counter-badge" class="rounded-full bg-white/10 border border-white/15 px-4 py-2 text-xs font-medium text-amber-200 backdrop-blur-sm">
+        Chargement du sapin…
+      </div>
+    </div>
+  </header>
+
+  <!-- Zone centrale : Le Grand Sapin de Noël -->
+  <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-3 py-4 sm:py-6">
+    <!-- Message d'accueil si vide -->
+    <div id="empty-banner" class="hidden mb-4 max-w-md text-center rounded-2xl border border-amber-300/30 bg-white/10 backdrop-blur-md px-5 py-3 text-sm text-amber-100 shadow-lg">
+      🌟 Sois le premier ou la première à accrocher ta boule et à illuminer notre sapin !
+      <span class="block text-xs text-amber-200/80 mt-0.5">Be the first to hang your ornament!</span>
+    </div>
+
+    <!-- Scène du sapin -->
+    <div id="tree-stage" class="relative w-full max-w-[460px] sm:max-w-[540px] aspect-[4/5] mx-auto select-none">
+      <!-- Étoile dorée au sommet -->
+      <div class="star-top absolute top-[2%] left-1/2 z-30 w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center pointer-events-none">
+        <svg viewBox="0 0 64 64" class="w-full h-full fill-[#f5c85b]">
+          <path d="M32 3l8.2 19.6L61 24.4l-16 14 4.8 20.6L32 48.2 14.2 59l4.8-20.6-16-14 20.8-1.8L32 3z" />
+        </svg>
+      </div>
+
+      <!-- Silhouette stylisée du Sapin (SVG) -->
+      <svg viewBox="0 0 400 500" class="w-full h-full drop-shadow-[0_24px_45px_rgba(0,0,0,0.55)]" aria-hidden="true">
+        <defs>
+          <linearGradient id="treeGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#26735f" />
+            <stop offset="100%" stop-color="#0f382e" />
+          </linearGradient>
+          <linearGradient id="treeGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#1e6150" />
+            <stop offset="100%" stop-color="#0b2b23" />
+          </linearGradient>
+          <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#4e301e" />
+            <stop offset="50%" stop-color="#6e452c" />
+            <stop offset="100%" stop-color="#3c2314" />
+          </linearGradient>
+          <radialGradient id="baseGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(245,200,91,0.35)" />
+            <stop offset="100%" stop-color="rgba(245,200,91,0)" />
+          </radialGradient>
+        </defs>
+
+        <!-- Halo au sol -->
+        <ellipse cx="200" cy="462" rx="145" ry="26" fill="url(#baseGlow)" />
+
+        <!-- Tronc -->
+        <rect x="176" y="405" width="48" height="58" rx="8" fill="url(#trunkGrad)" />
+
+        <!-- Étage inférieur -->
+        <path d="M200 185 L42 415 Q200 442 358 415 Z" fill="url(#treeGrad2)" />
+        <!-- Étage intermédiaire -->
+        <path d="M200 112 L72 308 Q200 332 328 308 Z" fill="url(#treeGrad1)" />
+        <!-- Étage supérieur -->
+        <path d="M200 42 L112 198 Q200 218 288 198 Z" fill="url(#treeGrad1)" />
+
+        <!-- Guirlandes électriques multicolores (fil noir ondulé + ampoules ajoutées en JS) -->
+        <g id="string-lights-svg"></g>
+      </svg>
+
+      <!-- Couche dynamique pour les petites lumières scintillantes -->
+      <div id="lights-layer" class="absolute inset-0 pointer-events-none"></div>
+
+      <!-- Couche dynamique pour les boules de Noël (photos) -->
+      <div id="baubles-layer" class="absolute inset-0"></div>
+    </div>
+  </main>
+
+  <!-- Pied de page discret avec accès Mode Admin -->
+  <footer class="relative z-10 w-full px-4 py-5 text-center border-t border-white/10 bg-[#0b1028]/50 backdrop-blur-sm">
+    <div class="max-w-4xl mx-auto flex items-center justify-center">
+      <button
+        id="btn-open-admin"
+        type="button"
+        class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs text-slate-200 hover:bg-white/15 hover:text-amber-300 transition cursor-pointer"
+      >
+        <span>🔒</span>
+        <span>Mode Admin</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- MODALE 1 : AJOUTER MA BOULE                -->
+  <!-- ========================================== -->
+  <div id="modal-add" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="relative w-full max-w-md rounded-3xl border border-white/15 bg-[#161f4a] p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <button
+        id="btn-close-add"
+        type="button"
+        class="absolute right-4 top-4 h-8 w-8 rounded-full bg-white/10 text-white hover:bg-white/20 flex items-center justify-center transition cursor-pointer"
+        aria-label="Fermer"
+      >✕</button>
+
+      <h2 class="font-serif-title text-2xl font-bold text-white">Accroche ta boule 🎄</h2>
+      <p class="text-xs text-slate-300 mt-1">Ajoute ta photo et ton prénom pour apparaître sur le sapin.</p>
+
+      <form id="form-add-bauble" class="mt-5 space-y-4">
+        <!-- Upload + aperçu rond -->
+        <div class="flex flex-col items-center">
+          <label for="input-photo" class="group relative cursor-pointer">
+            <div class="bauble-cap"></div>
+            <div id="preview-ring" class="w-24 h-24 rounded-full border-4 border-[#f5c85b] bg-white/10 flex items-center justify-center overflow-hidden shadow-lg group-hover:scale-105 transition">
+              <img id="photo-preview" src="" alt="Aperçu" class="hidden w-full h-full object-cover" />
+              <div id="photo-placeholder" class="text-center px-2 text-xs text-amber-100">
+                <span class="block text-2xl mb-0.5">📸</span>
+                Choisir une photo
+              </div>
+            </div>
+          </label>
+          <input id="input-photo" type="file" accept="image/*" class="hidden" required />
+          <span class="mt-2 text-[11px] text-slate-300/80">Appuie sur la boule pour importer depuis ton téléphone ou PC</span>
+        </div>
+
+        <!-- Prénom -->
+        <div>
+          <label for="input-name" class="block text-xs font-medium text-amber-200 mb-1">Prénom <span class="text-rose-400">*</span></label>
+          <input
+            id="input-name"
+            type="text"
+            maxlength="30"
+            required
+            placeholder="Ex : Sarobidy"
+            class="w-full rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:border-[#f5c85b] focus:outline-none focus:ring-2 focus:ring-[#f5c85b]/30"
+          />
+        </div>
+
+        <!-- Filiale / Équipe -->
+        <div>
+          <label for="input-entity" class="block text-xs font-medium text-amber-200 mb-1">Filiale / Équipe <span class="text-slate-400">(optionnel)</span></label>
+          <input
+            id="input-entity"
+            type="text"
+            maxlength="40"
+            placeholder="Ex : Yas, Mixx, AXIAN Group…"
+            class="w-full rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:border-[#f5c85b] focus:outline-none focus:ring-2 focus:ring-[#f5c85b]/30"
+          />
+        </div>
+
+        <!-- Petit vœu de Noël -->
+        <div>
+          <label for="input-wish" class="block text-xs font-medium text-amber-200 mb-1">Un petit mot / vœu de Noël <span class="text-slate-400">(optionnel)</span></label>
+          <textarea
+            id="input-wish"
+            rows="2"
+            maxlength="140"
+            placeholder="Joyeuses fêtes à toute la team ! ✨"
+            class="w-full rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:border-[#f5c85b] focus:outline-none focus:ring-2 focus:ring-[#f5c85b]/30 resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Couleur du contour festif -->
+        <div>
+          <span class="block text-xs font-medium text-amber-200 mb-1.5">Couleur de ta boule</span>
+          <div class="flex items-center gap-3">
+            <label class="cursor-pointer flex items-center gap-1.5 text-xs">
+              <input type="radio" name="bauble-color" value="#f5c85b" checked class="accent-[#f5c85b]" />
+              <span class="w-4 h-4 rounded-full bg-[#f5c85b] inline-block border border-white/40"></span> Or
+            </label>
+            <label class="cursor-pointer flex items-center gap-1.5 text-xs">
+              <input type="radio" name="bauble-color" value="#d4244c" class="accent-[#d4244c]" />
+              <span class="w-4 h-4 rounded-full bg-[#d4244c] inline-block border border-white/40"></span> Rubis
+            </label>
+            <label class="cursor-pointer flex items-center gap-1.5 text-xs">
+              <input type="radio" name="bauble-color" value="#e2e8f0" class="accent-slate-200" />
+              <span class="w-4 h-4 rounded-full bg-slate-200 inline-block border border-white/40"></span> Argent
+            </label>
+          </div>
+        </div>
+
+        <!-- Message d'erreur éventuel -->
+        <p id="form-error" class="hidden text-xs text-rose-300 bg-rose-500/15 border border-rose-400/30 rounded-lg px-3 py-2"></p>
+
+        <!-- Bouton valider -->
+        <button
+          id="btn-submit-bauble"
+          type="submit"
+          class="w-full rounded-full bg-gradient-to-r from-[#f5c85b] to-[#d9a42e] py-3 text-sm font-bold text-[#131A40] shadow-lg transition hover:brightness-110 active:scale-95 disabled:opacity-60 cursor-pointer"
+        >
+          Accrocher ma boule sur le sapin ✨
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODALE 2 : DÉTAIL D'UNE BOULE              -->
+  <!-- ========================================== -->
+  <div id="modal-detail" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="relative w-full max-w-sm rounded-3xl border border-amber-300/30 bg-[#161f4a] p-6 text-center shadow-2xl">
+      <button
+        id="btn-close-detail"
+        type="button"
+        class="absolute right-4 top-4 h-8 w-8 rounded-full bg-white/10 text-white hover:bg-white/20 flex items-center justify-center transition cursor-pointer"
+        aria-label="Fermer"
+      >✕</button>
+
+      <div class="flex flex-col items-center mt-2">
+        <div class="bauble-cap"></div>
+        <img id="detail-photo" src="" alt="Portrait" class="w-36 h-36 sm:w-44 sm:h-44 rounded-full object-cover border-4 border-[#f5c85b] shadow-[0_0_25px_rgba(245,200,91,0.4)]" />
+      </div>
+
+      <h3 id="detail-name" class="mt-4 font-serif-title text-2xl font-bold text-white"></h3>
+      <p id="detail-entity" class="mt-1 inline-block rounded-full bg-white/10 px-3 py-0.5 text-xs font-medium text-amber-300"></p>
+      <p id="detail-wish" class="mt-4 text-sm text-slate-200 italic leading-relaxed px-2"></p>
+
+      <button
+        id="btn-detail-ok"
+        type="button"
+        class="mt-6 rounded-full border border-white/20 bg-white/10 px-6 py-2 text-xs font-medium text-white hover:bg-white/20 transition cursor-pointer"
+      >
+        Fermer
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODALE 3 : MODE ADMIN / PHOTOS ANNIVS      -->
+  <!-- ========================================== -->
+  <div id="modal-admin" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="relative w-full max-w-4xl rounded-3xl border border-white/15 bg-[#12193d] p-5 sm:p-6 shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+        <div>
+          <h2 class="font-serif-title text-xl sm:text-2xl font-bold text-amber-300">Mode Admin</h2>
+          <p class="text-xs text-slate-300 mt-0.5">Télécharge les portraits des collaborateurs ou supprime un doublon.</p>
+        </div>
+        <button
+          id="btn-close-admin"
+          type="button"
+          class="h-8 w-8 rounded-full bg-white/10 text-white hover:bg-white/20 flex items-center justify-center transition cursor-pointer shrink-0"
+        >✕</button>
+      </div>
+
+      <div id="admin-grid" class="mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 overflow-y-auto pr-1 pb-2">
+        <!-- Généré dynamiquement -->
+      </div>
+
+      <div id="admin-empty" class="hidden py-12 text-center text-sm text-slate-300">
+        Aucune photo n'a encore été ajoutée sur le sapin.
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification toast discrète -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden rounded-full bg-emerald-600/95 border border-emerald-300/40 px-5 py-2.5 text-xs sm:text-sm font-medium text-white shadow-xl backdrop-blur-sm"></div>
+
+  <!-- ========================================== -->
+  <!-- LOGIQUE JAVASCRIPT + FIREBASE (FIRESTORE)  -->
+  <!-- ========================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ----- 1. Décor : Neige et petites lumières -----
+    function createSnow() {
+      const container = document.getElementById('snow-container');
+      const count = 28;
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'snowflake';
+        flake.textContent = i % 3 === 0 ? '✦' : '•';
+        flake.style.left = Math.random() * 100 + 'vw';
+        flake.style.fontSize = (8 + Math.random() * 12) + 'px';
+        flake.style.animationDuration = (7 + Math.random() * 10) + 's';
+        flake.style.animationDelay = (-Math.random() * 12) + 's';
+        container.appendChild(flake);
+      }
+    }
+
+    function createTreeLights() {
+      const svgGroup = document.getElementById('string-lights-svg');
+      const lightsLayer = document.getElementById('lights-layer');
+      if (lightsLayer) lightsLayer.innerHTML = '';
+      if (!svgGroup) return;
+
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const bulbColors = ['#4ade80', '#60a5fa', '#ef4444', '#fb923c', '#fde047'];
+
+      // 3 guirlandes électriques ondulées traversant le sapin
+      const strands = [
+        { x1: 132, y1: 158, cx: 200, cy: 186, x2: 268, y2: 158, count: 7 },
+        { x1: 96,  y1: 256, cx: 200, cy: 298, x2: 304, y2: 256, count: 10 },
+        { x1: 62,  y1: 368, cx: 200, cy: 416, x2: 338, y2: 368, count: 13 }
+      ];
+
+      strands.forEach((strand, sIdx) => {
+        // Fil noir ondulé
+        const wire = document.createElementNS(svgNS, 'path');
+        wire.setAttribute('d', `M ${strand.x1} ${strand.y1} Q ${strand.cx} ${strand.cy} ${strand.x2} ${strand.y2}`);
+        wire.setAttribute('fill', 'none');
+        wire.setAttribute('stroke', '#111827');
+        wire.setAttribute('stroke-width', '2.6');
+        wire.setAttribute('stroke-linecap', 'round');
+        svgGroup.appendChild(wire);
+
+        // Ampoules en forme de goutte/flamme avec petit culot noir
+        for (let i = 0; i < strand.count; i++) {
+          const t = (i + 0.5) / strand.count;
+          // Position sur la courbe de Bézier quadratique
+          const x = (1 - t) * (1 - t) * strand.x1 + 2 * (1 - t) * t * strand.cx + t * t * strand.x2;
+          const y = (1 - t) * (1 - t) * strand.y1 + 2 * (1 - t) * t * strand.cy + t * t * strand.y2;
+
+          // Tangente pour orienter légèrement l'ampoule vers le haut ou le bas en alternance
+          const dx = 2 * (1 - t) * (strand.cx - strand.x1) + 2 * t * (strand.x2 - strand.cx);
+          const dy = 2 * (1 - t) * (strand.cy - strand.y1) + 2 * t * (strand.y2 - strand.cy);
+          const baseAngle = Math.atan2(dy, dx) * (180 / Math.PI);
+          const pointingUp = i % 2 === 0;
+          const angle = baseAngle + (pointingUp ? 0 : 180);
+
+          const color = bulbColors[(i + sIdx * 2) % bulbColors.length];
+
+          const g = document.createElementNS(svgNS, 'g');
+          g.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${angle.toFixed(1)})`);
+
+          // Petit culot noir
+          const socket = document.createElementNS(svgNS, 'rect');
+          socket.setAttribute('x', '-2.4');
+          socket.setAttribute('y', '-4.5');
+          socket.setAttribute('width', '4.8');
+          socket.setAttribute('height', '4.5');
+          socket.setAttribute('rx', '1');
+          socket.setAttribute('fill', '#0f172a');
+          g.appendChild(socket);
+
+          // Ampoule en forme de goutte/flamme pointant vers le haut (avant rotation)
+          const bulb = document.createElementNS(svgNS, 'path');
+          bulb.setAttribute('d', 'M 0 -17 C -4.2 -11.5 -4.2 -6.5 0 -4.2 C 4.2 -6.5 4.2 -11.5 0 -17 Z');
+          bulb.setAttribute('fill', color);
+          bulb.setAttribute('class', 'string-bulb');
+          bulb.style.color = color;
+          bulb.style.setProperty('--dur', (1.9 + ((i + sIdx) % 4) * 0.45) + 's');
+          bulb.style.setProperty('--delay', ((i * 0.23 + sIdx * 0.35)).toFixed(2) + 's');
+          g.appendChild(bulb);
+
+          svgGroup.appendChild(g);
+        }
+      });
+    }
+
+    createSnow();
+    createTreeLights();
+
+    // Positions harmonieuses (en %) dans la silhouette triangulaire du sapin
+    const BAUBLE_SLOTS = [
+      { x: 50, y: 27 },
+      { x: 42, y: 37 }, { x: 58, y: 37 },
+      { x: 35, y: 48 }, { x: 50, y: 47 }, { x: 65, y: 48 },
+      { x: 29, y: 60 }, { x: 43, y: 59 }, { x: 57, y: 59 }, { x: 71, y: 60 },
+      { x: 23, y: 72 }, { x: 36, y: 71 }, { x: 50, y: 72 }, { x: 64, y: 71 }, { x: 77, y: 72 },
+      { x: 31, y: 80 }, { x: 44, y: 80 }, { x: 56, y: 80 }, { x: 69, y: 80 },
+      { x: 46, y: 21 }, { x: 54, y: 21 }, { x: 38, y: 31 }, { x: 62, y: 31 },
+      { x: 26, y: 54 }, { x: 74, y: 54 }, { x: 19, y: 79 }, { x: 81, y: 79 }
+    ];
+
+    // ----- 2. Initialisation Firebase / Firestore -----
+    let db = null;
+    let ornamentsRef = null;
+    let allOrnaments = [];
+    let currentPhotoDataUrl = '';
+
+    npm install firebase
+
+        if (!auth.currentUser) return;
+
+        // Règle 1 : Chemin public strict pour la collaboration en temps réel
+        ornamentsRef = collection(db, 'artifacts', appId, 'public', 'data', 'ornaments');
+
+        // Règle 2 : Requête simple sans orderBy / tri côté client
+        onSnapshot(
+          ornamentsRef,
+          (snapshot) => {
+            const list = [];
+            snapshot.forEach((docSnap) => {
+              list.push({ id: docSnap.id, ...docSnap.data() });
+            });
+            // Tri par date d'ajout (du plus ancien au plus récent)
+            list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+            allOrnaments = list;
+            renderOrnaments(list);
+            renderAdminGrid(list);
+          },
+          (error) => {
+            console.error('Erreur Firestore onSnapshot:', error);
+            showToast('Impossible de charger les boules en direct.', true);
+          }
+        );
+      } catch (err) {
+        console.error('Erreur init Firebase:', err);
+        renderOrnaments([]);
+      }
+    }
+
+    // ----- 3. Affichage des boules sur le sapin -----
+    function renderOrnaments(list) {
+      const layer = document.getElementById('baubles-layer');
+      const badge = document.getElementById('counter-badge');
+      const emptyBanner = document.getElementById('empty-banner');
+      layer.innerHTML = '';
+
+      if (!list || list.length === 0) {
+        badge.textContent = '0 boule accrochée';
+        emptyBanner.classList.remove('hidden');
+
+        // 3 emplacements vides scintillants invitant à participer
+        const demoSlots = [{ x: 50, y: 38 }, { x: 37, y: 58 }, { x: 63, y: 58 }];
+        demoSlots.forEach((slot) => {
+          const el = document.createElement('div');
+          el.className = 'bauble-wrapper';
+          el.style.left = slot.x + '%';
+          el.style.top = slot.y + '%';
+          el.innerHTML = `
+            <div class="bauble-cap"></div>
+            <div class="bauble-empty">Ta photo<br/>ici ?</div>
+          `;
+          el.addEventListener('click', () => openModal('modal-add'));
+          layer.appendChild(el);
+        });
+        return;
+      }
+
+      emptyBanner.classList.add('hidden');
+      badge.textContent = `${list.length} boule${list.length > 1 ? 's' : ''} accrochée${list.length > 1 ? 's' : ''} ✨`;
+
+      list.forEach((item, index) => {
+        const slot = BAUBLE_SLOTS[index % BAUBLE_SLOTS.length];
+        const ringColor = item.color || '#f5c85b';
+        const el = document.createElement('div');
+        el.className = 'bauble-wrapper';
+        el.style.left = slot.x + '%';
+        el.style.top = slot.y + '%';
+        el.style.setProperty('--ring-color', ringColor);
+        el.style.setProperty('--glow-color', ringColor + '66');
+
+        const safeName = escapeHtml(item.name || 'Collaborateur');
+        el.innerHTML = `
+          <div class="bauble-cap"></div>
+          <img
+            src="${item.photo || ''}"
+            alt="${safeName}"
+            class="bauble-photo"
+            onerror="this.src='https://placehold.co/120x120/1e2a63/f5c85b?text=?'"
+          />
+          <span class="bauble-label">${safeName}</span>
+        `;
+
+        el.addEventListener('click', () => openDetailModal(item));
+        layer.appendChild(el);
+      });
+    }
+
+    // ----- 4. Modale Détail d'une boule -----
+    function openDetailModal(item) {
+      document.getElementById('detail-photo').src = item.photo || '';
+      document.getElementById('detail-photo').style.borderColor = item.color || '#f5c85b';
+      document.getElementById('detail-name').textContent = item.name || 'Collaborateur';
+
+      const entityEl = document.getElementById('detail-entity');
+      if (item.entity) {
+        entityEl.textContent = item.entity;
+        entityEl.classList.remove('hidden');
+      } else {
+        entityEl.classList.add('hidden');
+      }
+
+      const wishEl = document.getElementById('detail-wish');
+      wishEl.textContent = item.wish ? `« ${item.wish} »` : '« Joyeuses fêtes de fin d’année à toute la team ! »';
+
+      openModal('modal-detail');
+    }
+
+    // ----- 5. Mode Admin / Galerie Photos Anniversaires -----
+    function renderAdminGrid(list) {
+      const grid = document.getElementById('admin-grid');
+      const empty = document.getElementById('admin-empty');
+      grid.innerHTML = '';
+
+      if (!list || list.length === 0) {
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      list.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-white/10 bg-white/5 p-3 flex flex-col items-center text-center';
+
+        const safeName = escapeHtml(item.name || 'Collaborateur');
+        const safeEntity = escapeHtml(item.entity || 'AXIAN');
+
+        card.innerHTML = `
+          <img
+            src="${item.photo || ''}"
+            alt="${safeName}"
+            class="w-20 h-20 rounded-full object-cover border-2 border-amber-300/70 mb-2"
+            onerror="this.src='https://placehold.co/120x120/1e2a63/f5c85b?text=?'"
+          />
+          <p class="text-sm font-semibold text-white truncate w-full">${safeName}</p>
+          <p class="text-[11px] text-amber-300/90 truncate w-full mb-3">${safeEntity}</p>
+          <div class="flex items-center gap-2 w-full mt-auto">
+            <button type="button" data-action="download" class="flex-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/30 py-1.5 text-[11px] font-medium text-amber-200 transition cursor-pointer">
+              Télécharger
+            </button>
+            <button type="button" data-action="delete" class="rounded-lg bg-rose-500/20 hover:bg-rose-500/40 border border-rose-400/30 px-2.5 py-1.5 text-[11px] text-rose-200 transition cursor-pointer" title="Supprimer">
+              🗑️
+            </button>
+          </div>
+        `;
+
+        card.querySelector('[data-action="download"]').addEventListener('click', () => {
+          const link = document.createElement('a');
+          link.href = item.photo;
+          const fileName = `${(item.name || 'collab').replace(/\s+/g, '_')}_${(item.entity || 'axian').replace(/\s+/g, '_')}.jpg`;
+          link.download = fileName;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        });
+
+        card.querySelector('[data-action="delete"]').addEventListener('click', async () => {
+          try {
+            if (db && item.id && !item.id.startsWith('local-')) {
+              await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'ornaments', item.id));
+              showToast('Boule supprimée.');
+            } else {
+              allOrnaments = allOrnaments.filter((o) => o.id !== item.id);
+              renderOrnaments(allOrnaments);
+              renderAdminGrid(allOrnaments);
+              showToast('Boule supprimée.');
+            }
+          } catch (err) {
+            console.error('Erreur suppression:', err);
+            showToast('Erreur lors de la suppression.', true);
+          }
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    // ----- 6. Compression d'image & Upload -----
+    const inputPhoto = document.getElementById('input-photo');
+    const photoPreview = document.getElementById('photo-preview');
+    const photoPlaceholder = document.getElementById('photo-placeholder');
+
+    inputPhoto.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const img = new Image();
+        img.onload = () => {
+          // Redimensionne et compresse proprement (max 420px) pour Firestore & fluidité mobile
+          const canvas = document.createElement('canvas');
+          const maxSize = 420;
+          let { width, height } = img;
+          if (width > height) {
+            if (width > maxSize) {
+              height = Math.round((height * maxSize) / width);
+              width = maxSize;
+            }
+          } else {
+            if (height > maxSize) {
+              width = Math.round((width * maxSize) / height);
+              height = maxSize;
+            }
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          currentPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+
+          photoPreview.src = currentPhotoDataUrl;
+          photoPreview.classList.remove('hidden');
+          photoPlaceholder.classList.add('hidden');
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Mise à jour de la couleur d'aperçu
+    document.querySelectorAll('input[name="bauble-color"]').forEach((radio) => {
+      radio.addEventListener('change', (e) => {
+        document.getElementById('preview-ring').style.borderColor = e.target.value;
+      });
+    });
+
+    // Soumission du formulaire
+    document.getElementById('form-add-bauble').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errorEl = document.getElementById('form-error');
+      const submitBtn = document.getElementById('btn-submit-bauble');
+      errorEl.classList.add('hidden');
+
+      const name = document.getElementById('input-name').value.trim();
+      const entity = document.getElementById('input-entity').value.trim();
+      const wish = document.getElementById('input-wish').value.trim();
+      const color = document.querySelector('input[name="bauble-color"]:checked')?.value || '#f5c85b';
+
+      if (!currentPhotoDataUrl) {
+        errorEl.textContent = 'Merci de choisir une photo avant de valider.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+      if (!name) {
+        errorEl.textContent = 'Merci d’indiquer ton prénom.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Ajout en cours…';
+
+      const newOrnament = {
+        name,
+        entity,
+        wish,
+        color,
+        photo: currentPhotoDataUrl,
+        createdAt: Date.now()
+      };
+
+      try {
+        if (ornamentsRef) {
+          await addDoc(ornamentsRef, newOrnament);
+        } else {
+          // Fallback local si hors environnement Firebase
+          allOrnaments.push({ id: 'local-' + Date.now(), ...newOrnament });
+          renderOrnaments(allOrnaments);
+          renderAdminGrid(allOrnaments);
+        }
+
+        // Réinitialisation du formulaire
+        e.target.reset();
+        currentPhotoDataUrl = '';
+        photoPreview.classList.add('hidden');
+        photoPlaceholder.classList.remove('hidden');
+        document.getElementById('preview-ring').style.borderColor = '#f5c85b';
+        closeModal('modal-add');
+        showToast('Ta boule brille maintenant sur le sapin ! 🎄✨');
+      } catch (err) {
+        console.error('Erreur ajout boule:', err);
+        errorEl.textContent = 'Oups, une erreur est survenue. Réessaie dans un instant.';
+        errorEl.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Accrocher ma boule sur le sapin ✨';
+      }
+    });
+
+    // ----- 7. Utilitaires UI -----
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] rounded-full border px-5 py-2.5 text-xs sm:text-sm font-medium text-white shadow-xl backdrop-blur-sm ${
+        isError ? 'bg-rose-600/95 border-rose-300/40' : 'bg-emerald-600/95 border-emerald-300/40'
+      }`;
+      setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // Écouteurs des modales
+    document.getElementById('btn-open-add').addEventListener('click', () => openModal('modal-add'));
+    document.getElementById('btn-close-add').addEventListener('click', () => closeModal('modal-add'));
+    document.getElementById('btn-close-detail').addEventListener('click', () => closeModal('modal-detail'));
+    document.getElementById('btn-detail-ok').addEventListener('click', () => closeModal('modal-detail'));
+    document.getElementById('btn-open-admin').addEventListener('click', () => openModal('modal-admin'));
+    document.getElementById('btn-close-admin').addEventListener('click', () => closeModal('modal-admin'));
+
+    ['modal-add', 'modal-detail', 'modal-admin'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    // Lancement
+    initFirebase();
+  </script>
+</body>
+</html>
